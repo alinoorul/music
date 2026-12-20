@@ -93,7 +93,7 @@ const WIDE = {                                         // the wide scene, in a 6
   biopsy: [120, 175], rows: [260, 75, 28], geneLabel: [400, 278],
   dataRows: [40, 70, 28], model: [370, 150], pillOut: [535, 150], pillLabel: [535, 195], signature: 'Cell type abundance',
   donut: [320, 165, 80], ctapLabel: [320, 278],
-  small: [130, 180, 55], chipX: 360, chipYs: [110, 180, 250], drugX: 507, block: [495, 404], wire: [[194, 180], [260, 180], [260, 250], [318, 250]],
+  small: [130, 180, 55], chipX: 360, chipYs: [110, 180, 250], drugX: 507, block: [495, 404],
   drugsLabel: [320, 70], caps: { cols: 7, x0: 140, dx: 60, y0: 125, dy: 45, w: 40 }, pick: [320, 215], pickScale: 2.2, drug: [320, 272],
   chain: [[90, 160], [235, 160], [380, 160], [550, 160]], chainLabel: [0, 45],
   caption: [348, 560], align: 'left'
@@ -384,7 +384,12 @@ const STEP_DRAW = [
   (u) => {
     const hit = tw(u, 3.6, 0.4);
     if (L.tall) { stackedTargets(u, hit); return; }
-    bezier(L.wire, tw(u, 2.6, 1), BLUE);
+    {                                                  // B cells are the yellow part of the ring: the link goes from the B cells target to its yellow arc, round the bottom of the ring
+      const [rx, ry, rr] = L.small, a = 135 * Math.PI / 180, e = rr + 11, out = [Math.cos(a), Math.sin(a)];
+      ctx.font = FONT(15);
+      const start = [L.chipX - (ctx.measureText('B cells').width + 32) / 2 - 5, L.chipYs[2]], end = [rx + e * out[0], ry + e * out[1]];
+      bezier([start, [start[0] - 100, start[1] + 35], [end[0] + out[0] * 70, end[1] + out[1] * 70], end], tw(u, 2.6, 1), BLUE);
+    }
     const [from, to] = L.block;
     L.chipYs.forEach((y, i) => {
       line([from, y], [to, y], tw(u, 1.2 + i * 0.2, 0.5), NAVY);
