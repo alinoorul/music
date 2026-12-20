@@ -67,15 +67,14 @@ const WIDE = {                                         // the wide scene, in a 6
 // shows, so that it can be put in the middle of the room above its caption.
 function makeTall(h) {
   const f = h / 540, Y = (y) => y * f, t = clamp01((f - 1) / 0.35);
-  const zp = 1.5 + 0.45 * t, zs = 1.2 + 0.2 * t, zb = 1.3 + 0.3 * t, endScale = 1.6 + 0.5 * t, dr = 100 + 18 * t;
+  const zp = 1.5 + 0.45 * t, zs = 1.2 + 0.2 * t, zb = zs, endScale = 1.6 + 0.5 * t, dr = 100 + 18 * t;
   const p = Y(140), nameY = p + 26 * zp + 26, sampleY = nameY + 40 + 60 * (f - 1) + 32 * zs, sampleLabelY = sampleY + 32 * zs + 22;
-  const model = Y(275), donutY = Y(190), markY = Y(190);
-  const rowsTop = Y(170), geneY = rowsTop + 6 * 30 * f + 8 + 38, biopsyY = geneY - 32 * zb - 26;   // the label of the biopsy is on the line of the label of the gene rows
+  const model = Y(275), donutY = Y(190), markY = Y(190), biopsyY = Y(90);
   const L = {
     W: 360, H: h, tall: true, zp, zs, zb, pillUp: 28 * zp + 22,
     patients: [70, 180, 290], personY: p, nameY, drugY: nameY + 35, sampleY, sampleLabelY, cells: ['T + B', 'Fibroblast', 'Myeloid'],
     mark: [180, markY], endScale, endLabelY: markY + 47 * endScale + 40,
-    biopsy: [70, biopsyY], rows: [150, rowsTop, 30 * f], geneLabel: [220, geneY],
+    biopsy: [180, biopsyY], rows: [110, Y(190), 24 * f], geneLabel: [180, Y(385)],
     dataRows: [110, Y(28), 20 * f], model: [100, model], pillOut: [280, model + 41], pillLabel: [280, model + 85], signature: 'Cell type abundance',
     donut: [180, donutY, dr], ctapLabel: [180, donutY + dr + 55],
     small: [180, Y(100), 55], stack: { x: 130, chips: [200, 238, 276].map(Y), names: [336, 374, 412].map(Y) },
@@ -86,7 +85,7 @@ function makeTall(h) {
   const head = p - 25 * zp;
   L.extent = [
     [head, nameY + 10], [head, nameY + 16], [head, sampleLabelY + 10], [head, sampleLabelY + 10],
-    [Math.min(rowsTop - 8, biopsyY - 32 * zb - 3), geneY + 10], [L.dataRows[1] - 8, model + 93], [donutY - dr - 13, L.ctapLabel[1] + 10],
+    [biopsyY - 32 * zs - 3, L.geneLabel[1] + 10], [L.dataRows[1] - 8, model + 93], [donutY - dr - 13, L.ctapLabel[1] + 10],
     [L.small[1] - 68, L.stack.names[2] + 10], [L.drugsLabel[1] - 10, L.drug[1] + 16], [head, L.drugY + 10],
     [L.chain[0][1] - 14, L.chain[3][1] + 14], [markY - 47 * endScale, L.endLabelY + 14]
   ];
