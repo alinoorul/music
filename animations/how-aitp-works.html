@@ -91,10 +91,10 @@ const WIDE = {                                         // the wide scene, in a 6
   patients: [170, 320, 470], personY: 115, nameY: 180, drugY: 215, sampleY: 222, sampleLabelY: 278, cells: ['T and B cells', 'Fibroblasts', 'Myeloid cells'],
   mark: [320, 160], endScale: 1.3, endLabelY: 270,
   biopsy: [120, 175], rows: [260, 75, 28], geneLabel: [400, 278],
-  dataRows: [40, 70, 28], model: [370, 150], pillOut: [535, 150], pillLabel: [535, 195], signature: 'Ring signature of the patient',
+  dataRows: [40, 70, 28], model: [370, 150], pillOut: [535, 150], pillLabel: [535, 195], signature: 'Cell type abundance',
   donut: [320, 165, 80], ctapLabel: [320, 278],
   small: [130, 180, 55], chipX: 360, chipYs: [110, 180, 250], drugX: 507, block: [495, 404], wire: [[194, 180], [260, 180], [260, 250], [318, 250]],
-  drugsLabel: [320, 70], caps: [140, 60, 40, 125, 170], pick: [320, 215], pickScale: 2.2, drug: [320, 272],
+  drugsLabel: [320, 70], caps: { cols: 7, x0: 140, dx: 60, y0: 125, dy: 45, w: 40 }, pick: [320, 215], pickScale: 2.2, drug: [320, 272],
   chain: [[90, 160], [235, 160], [380, 160], [550, 160]], chainLabel: [0, 45],
   caption: [348, 560], align: 'left'
 };
@@ -103,10 +103,10 @@ const TALL = {                                         // the tall scene, in a 3
   patients: [70, 180, 290], personY: 140, nameY: 205, drugY: 240, sampleY: 265, sampleLabelY: 322, cells: ['T + B', 'Fibroblast', 'Myeloid'],
   mark: [180, 190], endScale: 1.6, endLabelY: 310,
   biopsy: [180, 90], rows: [90, 190, 24], geneLabel: [180, 385],
-  dataRows: [90, 25, 20], model: [110, 220], pillOut: [268, 220], pillLabel: [268, 262], signature: 'Ring signature',
+  dataRows: [90, 34, 21], model: [110, 262], pillOut: [268, 262], pillLabel: [268, 304], signature: 'Cell type abundance',
   donut: [180, 190, 100], ctapLabel: [180, 345],
-  small: [180, 105, 55], chipX: 110, chipYs: [240, 310, 380], drugX: 240, block: [228, 154], wire: [[116, 105], [40, 105], [40, 380], [68, 380]],
-  drugsLabel: [180, 50], caps: [42, 46, 34, 100, 140], pick: [180, 220], pickScale: 2, drug: [180, 300],
+  small: [180, 100, 55], stack: { x: 130, chips: [200, 238, 276], names: [336, 374, 412] },
+  drugsLabel: [180, 60], caps: { cols: 4, x0: 84, dx: 64, y0: 120, dy: 42, w: 50 }, pick: [180, 336], pickScale: 2, drug: [180, 396],
   chain: [[110, 90], [110, 170], [110, 250], [110, 330]], chainLabel: [40, 0],
   caption: [530, 320], align: 'center'
 };
@@ -327,6 +327,31 @@ function drop(u, people, colors, failed) {             // pills fall to every pa
     badge(x, L.nameY, back(clamp01((u - 1.7) / 0.5)), failed[i]);
   });
 }
+// On a phone, the targets are not beside their medicines: the ring is at the top, then the three targets, then the three
+// medicines, one under the other. The first medicine is the one for the last target (Rituximab, for B cells), so the arcs
+// that join each medicine to its target (they end in the bar of an inhibition) nest, and never cross.
+function arcMid(i) {                                   // the angle (radians) at the middle of the arc of cell type i in the ring signature
+  const total = COUNTS.reduce((a, b) => a + b, 0), before = COUNTS.slice(0, i).reduce((a, b) => a + b, 0);
+  return (-90 + (before + COUNTS[i] / 2) / total * 360) * Math.PI / 180;
+}
+function stackedTargets(u, hit) {
+  const S = L.stack, xc = S.x, [rx, ry, rr] = L.small;
+  const targets = ['TNF-α', 'IL-6', 'B cells'], medicines = ['Rituximab', 'Sarilumab', 'Adalimumab'];
+  ctx.font = FONT(15);
+  const halfTarget = (t) => (ctx.measureText(t).width + 32) / 2, halfName = (m) => ctx.measureText(m).width / 2;
+  // from the B cells target to the yellow arc of the ring: B cells are the yellow part of the ring signature
+  const yellow = arcMid(4), edge = rr + 11, by = S.chips[2];
+  bezier([[xc - halfTarget('B cells') - 5, by], [40, by], [40, ry + edge * Math.sin(yellow)], [rx + edge * Math.cos(yellow), ry + edge * Math.sin(yellow)]], tw(u, 2.6, 1), BLUE);
+  targets.forEach((t, i) => chip(t, xc, S.chips[i], show(u, 0.4 + i * 0.2), i === 2 ? mixc(BG, GREEN, hit) : BG));
+  medicines.forEach((m, j) => text(m, xc, S.names[j], show(u, 1 + j * 0.2), 15, j === 0 ? mixc(NAVY, BLUE, hit) : NAVY));
+  [[0, 2], [1, 1], [2, 0]].forEach(([i, j]) => {       // [target, row of its medicine]: a medicine flows to its target
+    const x0 = xc + halfName(medicines[j]) + 9, y0 = S.names[j], x1 = xc + halfTarget(targets[i]) + 9, y1 = S.chips[i];
+    const bulge = Math.max(24, (y0 - y1) / 2) * 1.33, red = i === 2;
+    const k = red ? tw(u, 3.9, 0.9) : tw(u, 1.3 + i * 0.3, 0.8), b = red ? tw(u, 4.8, 0.3) : tw(u, 2.1 + i * 0.3, 0.3), color = red ? RED : NAVY;
+    bezier([[x0, y0], [x0 + bulge, y0], [x1 + bulge, y1], [x1, y1]], k, color);
+    if (b > 0) line([x1, y1 - 9 * b], [x1, y1 + 9 * b], 1, color);
+  });
+}
 const STEP_DRAW = [
   (u) => L.patients.forEach((x, i) => text('Patient ' + (i + 1), x, L.nameY, show(u, 0.6 + i * 0.4))),
   (u) => drop(u, L.patients, [[BLUE, GREEN], [BLUE, GREEN], [BLUE, GREEN]], [false, true, true]),
@@ -347,9 +372,9 @@ const STEP_DRAW = [
       ctx.globalAlpha = a; dot(p[0], p[1], 4, k ? BLUE : COLORS[row % 6], 1); ctx.globalAlpha = 1;
     }));
     const morph = tw(u, 4.3, 0.7), pulse = 1 + 0.08 * (tw(u, 3.8, 0.3) - tw(u, 4.1, 0.3)), breathe = 1 + 0.012 * osc(t, 0.25, 0);
-    mark(mx, my, pulse * breathe, tw(u, 0, 0.8), tw(u, 1.2, 2.4), 1 - morph, 1 - morph);
+    mark(mx, my, pulse * breathe, tw(u, 0.6, 0.8), tw(u, 1.2, 2.4), 1 - morph, 1 - morph);   // the ring starts once the rows have moved aside
     if (morph > 0) { ctx.save(); ctx.translate(mx, my); ctx.scale(lerp(1, 1.25, morph), lerp(1, 1.25, morph)); ctx.globalAlpha = morph; signature(0, 0, 40.5, 13, 1); ctx.restore(); }
-    text('AITP', mx, my + 72, show(u, 0.6) * (1 - tw(u, 4.3, 0.4)), 24, BLUE);
+    text('AITP', mx, my + 72, show(u, 0.9) * (1 - tw(u, 4.3, 0.4)), 24, BLUE);
     text(L.signature, mx, my + 85, show(u, 4.9));
     const out = tw(u, 5.4, 0.8);
     pill(lerp(mx, L.pillOut[0], out), lerp(my, L.pillOut[1], out), BLUE, GREEN, lerp(1, 2, out), clamp01((u - 5.4) / 0.3));
@@ -358,6 +383,7 @@ const STEP_DRAW = [
   (u) => text('CTAP: T cell + B cell', L.ctapLabel[0], L.ctapLabel[1], show(u, 3)),
   (u) => {
     const hit = tw(u, 3.6, 0.4);
+    if (L.tall) { stackedTargets(u, hit); return; }
     bezier(L.wire, tw(u, 2.6, 1), BLUE);
     const [from, to] = L.block;
     L.chipYs.forEach((y, i) => {
@@ -369,12 +395,13 @@ const STEP_DRAW = [
     ['Adalimumab', 'Sarilumab', 'Rituximab'].forEach((s, i) => text(s, L.drugX, L.chipYs[i], show(u, 1 + i * 0.2), 15, i === 2 ? mixc(NAVY, BLUE, hit) : NAVY, true));
   },
   (u) => {
-    const [cx, dx, w, row1, row2] = L.caps, pick = tw(u, 2.6, 0.6), blue = tw(u, 2.2, 0.4), dim = lerp(1, 0.15, tw(u, 2.2, 0.6));
+    const g = L.caps, w = g.w, pick = tw(u, 2.6, 0.6), blue = tw(u, 2.2, 0.4), dim = lerp(1, 0.15, tw(u, 2.2, 0.6));
     text('14 FDA-approved RA medicines', L.drugsLabel[0], L.drugsLabel[1], show(u, 0.3));
     for (let i = 0; i < 14; i++) {
       const s = tw(u, 0.4 + i * 0.05, 0.4);
       if (s <= 0) continue;
-      const chosen = i === 3, home = [cx + (i % 7) * dx, i < 7 ? row1 : row2];
+      const row = Math.floor(i / g.cols), inRow = Math.min(g.cols, 14 - row * g.cols);      // a last row that is not full is centred
+      const chosen = i === 3, home = [g.x0 + (i % g.cols + (g.cols - inRow) / 2) * g.dx, g.y0 + row * g.dy];
       const [x, y] = chosen ? lerp2(home, L.pick, pick) : home, sc = s * (chosen ? lerp(1, L.pickScale, pick) : 1);
       ctx.save(); ctx.translate(x, y); ctx.scale(sc, sc); ctx.globalAlpha = chosen ? 1 : dim;
       ctx.beginPath(); ctx.roundRect(-w / 2, -8, w, 16, 8);
@@ -459,7 +486,7 @@ function render(time, opts) {
   }
   for (const j of on) {                                // the captions take turns: the old one goes in the first half of the change, the new one comes in the second
     const tc = local(j, t), [a, b] = WIN[j], kIn = clamp01((tc - a) / OVER), kOut = clamp01((tc - (b - OVER)) / OVER);
-    const into = ease(clamp01((kIn - 0.45) / 0.55)), out = ease(clamp01(kOut / 0.55));
+    const into = ease(clamp01((kIn - 0.4) / 0.6)), out = ease(clamp01(kOut / 0.6));
     drawCaption(STEPS[j][0], into * (1 - out), (1 - into) * 8 - out * 6);          // it rises in, and rises out
   }
   if (opts && opts.paused) drawPlay();
