@@ -1,0 +1,714 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How AITP Works</title>
+<style>
+  /* Poppins (SIL Open Font License 1.1), Latin letters, weights 400 and 500: in the page, so it works offline */
+  @font-face { font-family: 'Poppins'; font-style: normal; font-weight: 400; font-display: block;
+    src: url(data:font/woff2;base64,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) format('woff2'); }
+  @font-face { font-family: 'Poppins'; font-style: normal; font-weight: 500; font-display: block;
+    src: url(data:font/woff2;base64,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) format('woff2'); }
+  :root { --navy: #002240; --blue: #0061e0; --green: #7ed958; --bg: #f6f6f6; }
+  html, body { margin: 0; height: 100%; background: var(--bg); overflow: hidden; }
+  body { display: flex; align-items: center; justify-content: center; font-family: Poppins, sans-serif; color: var(--navy); }
+  #stage { position: relative; }
+  canvas { display: block; width: 100%; height: 100%; background: var(--bg); cursor: pointer; }
+  body.playing { cursor: none; }
+  #hud { position: fixed; left: 16px; right: 16px; bottom: 16px; padding: 10px 14px; color: var(--navy);
+         font: 13px/1.6 Poppins, sans-serif; background: rgba(255, 255, 255, .92); border: 1px solid #b3c2d4;
+         transition: opacity .25s; }
+  body.playing #hud, #hud.off { opacity: 0; pointer-events: none; }
+  #hud b { color: var(--blue); font-weight: 500; letter-spacing: .05em; }
+  #msg { color: var(--blue); }
+  #seek { width: 100%; margin: 6px 0 2px; accent-color: var(--green); }
+  kbd { font: inherit; border: 1px solid #b3c2d4; border-radius: 3px; padding: 0 4px; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="c" role="img" aria-label="How AITP works"></canvas>
+</div>
+<div id="hud">
+  <div><b>HOW AITP WORKS</b> &nbsp;<span id="time">0:00.0</span> &nbsp;<span id="msg"></span></div>
+  <input id="seek" type="range" min="0" max="78" step="0.1" value="0" aria-label="Time">
+  <div><kbd>Space</kbd> play / pause &nbsp;<kbd>&larr;</kbd><kbd>&rarr;</kbd> step &nbsp;<kbd>Home</kbd> start
+    &nbsp;<kbd>F</kbd> full screen &nbsp;<kbd>E</kbd> export MP4 &nbsp;<kbd>H</kbd> hide this panel</div>
+</div>
+
+<script>
+'use strict';
+/*
+  How AITP Works: the explainer of ONITO's Autoimmune Treatment Planner, in twelve steps. Patients with rheumatoid
+  arthritis get the same first drug, and it fails for most. Their joints hold different dysregulated immune cells.
+  A synovium biopsy is sequenced cell by cell, and the AITP model (the ONITO ring) turns that gene activity into a
+  ring signature of the patient: the abundance of each immune cell type. The ring signature points to the cause of
+  inflammation and to the drug that blocks it, so each patient gets a drug likely to work the first time.
+
+  Every frame is a pure function of the time t. The story is LOOP seconds long and then begins again. Each step melts
+  into the next one, and what stays on the screen from one step to the next carries on. The captions are drawn into the
+  picture, so the MP4 export (key E) has them. The scene has two layouts: wide (16:9, for desktop and tablet) and tall
+  (2:3, for phones), chosen by the canvas shape. Only the ONITO colours are used.
+  This is the same animation as the page of it on Repeargasm, with a panel, keys, and the export of an MP4.
+
+  URL parameters: w, h (canvas size, default 1920x1080; the phone version is w=1080&h=1620), fps (export frame rate,
+  default 30), mbps (export bit rate, default 8), t (start time), from, to (export range, in seconds or m:ss; default
+  one whole loop), autoplay=1, hud=0.
+*/
+
+// ---------- the animation: one frame is a pure function of the time ----------
+const AITP = (() => {
+'use strict';
+// ---------- settings ----------
+const NAVY = '#002240', BLUE = '#0061e0', GREEN = '#7ed958', RED = '#d9534f', YELLOW = '#f5c33b', PALE = '#b9d3f6', GREY = '#b3c2d4', BG = '#f6f6f6', WHITE = '#ffffff';
+const CELL = { endo: NAVY, fib: GREEN, my: BLUE, t: RED, b: YELLOW, nk: PALE };
+const COLORS = Object.values(CELL);                    // endothelial, fibroblast, myeloid, T cell, B cell, natural killer cell
+const SPOTS = [[0, 0], [-12, -10], [12, -10], [-12, 10], [12, 10], [0, -19], [0, 19]];   // cells inside a tissue sample
+const MIX = [['t', 'b', 't', 'b', 't', 'b', 'my'], ['fib', 'fib', 'fib', 'my', 'fib', 'fib', 'endo'], ['my', 'my', 'my', 't', 'my', 'endo', 'my']];
+const COUNTS = [100, 36, 340, 780, 796, 58];           // cells of each type in the patient's synovium: the ring signature
+const WIDTHS = [60, 44, 72, 52, 66, 40, 58];           // gene activity bars, one row per cell
+const STEPS = [                                        // the captions, and how long each step lasts
+  ['Rheumatoid arthritis (RA) is a heterogeneous autoimmune disease', 5],
+  ['The same drug works for some patients and fails for others.', 6],
+  ['Each patient has different dysregulated immune cells, known as disease heterogeneity.', 6.5],
+  ['Traditional diagnosis cannot easily tell which immune cells are dysregulated.', 5.5],
+  ['A synovium biopsy is sequenced cell by cell with single-cell RNA sequencing (scRNA-seq).', 7],
+  ['AITP, a healthtech AI model by ONITO, counts cell types, calculates relative abundance of immune cells, and recommends target disease-modifying antirheumatic drugs (DMARDs) of every cell.', 9],
+  ['Counting each cell type reveals the cell-type abundance phenotype (CTAP).', 7],
+  ['RA drugs target specific causes of inflammation: TNF-α, IL-6 or B cells.', 7],
+  ['AITP matches the CTAP to one of 14 US FDA-approved RA drugs.', 7],
+  ['Precision medicine: each patient gets a drug matched to their own immune cells, likely to work the first time.', 6.5],
+  ['Every step follows transparent, explainable rules', 5.5],
+  ['Based on research by Soumya Raychaudhuri at Broad Institute of MIT and Harvard, Boston.', 6]
+];
+const STARTS = STEPS.map((_, i) => STEPS.slice(0, i).reduce((a, s) => a + s[1], 0));
+const LOOP = STARTS[STEPS.length - 1] + STEPS[STEPS.length - 1][1];
+const OVER = 0.6;                                      // seconds that a step melts into the next: it starts this early, while the last one fades
+
+const WIDE = {                                         // the wide scene, in a 640x360 space
+  W: 640, H: 360, tall: false,
+  patients: [170, 320, 470], personY: 115, nameY: 180, drugY: 215, sampleY: 222, sampleLabelY: 278, cells: ['T and B cells', 'Fibroblasts', 'Myeloid cells'],
+  mark: [320, 160], endScale: 1.3, endLabelY: 270,
+  biopsy: [120, 175], rows: [260, 75, 28], geneLabel: [400, 278],
+  dataRows: [40, 70, 28], model: [370, 150], pillOut: [535, 150], pillLabel: [535, 195], signature: 'Ring signature of the patient',
+  donut: [320, 165, 80], ctapLabel: [320, 278],
+  small: [130, 180, 55], chipX: 360, chipYs: [110, 180, 250], drugX: 507, block: [495, 404], wire: [[194, 180], [260, 180], [260, 250], [318, 250]],
+  drugsLabel: [320, 70], caps: [140, 60, 40, 125, 170], pick: [320, 215], pickScale: 2.2, drug: [320, 272],
+  chain: [[90, 160], [235, 160], [380, 160], [550, 160]], chainLabel: [0, 45],
+  caption: [348, 560], align: 'left'
+};
+const TALL = {                                         // the tall scene, in a 360x540 space
+  W: 360, H: 540, tall: true,
+  patients: [70, 180, 290], personY: 140, nameY: 205, drugY: 240, sampleY: 265, sampleLabelY: 322, cells: ['T + B', 'Fibroblast', 'Myeloid'],
+  mark: [180, 190], endScale: 1.6, endLabelY: 310,
+  biopsy: [180, 90], rows: [90, 190, 24], geneLabel: [180, 385],
+  dataRows: [90, 25, 20], model: [110, 220], pillOut: [268, 220], pillLabel: [268, 262], signature: 'Ring signature',
+  donut: [180, 190, 100], ctapLabel: [180, 345],
+  small: [180, 105, 55], chipX: 110, chipYs: [240, 310, 380], drugX: 240, block: [228, 154], wire: [[116, 105], [40, 105], [40, 380], [68, 380]],
+  drugsLabel: [180, 50], caps: [42, 46, 34, 100, 140], pick: [180, 220], pickScale: 2, drug: [180, 300],
+  chain: [[110, 90], [110, 170], [110, 250], [110, 330]], chainLabel: [40, 0],
+  caption: [530, 320], align: 'center'
+};
+
+// ---------- small helpers ----------
+const clamp01 = (x) => (x < 0 ? 0 : x > 1 ? 1 : x);
+const lerp = (a, b, k) => a + (b - a) * k;
+const lerp2 = (p, q, k) => [lerp(p[0], q[0], k), lerp(p[1], q[1], k)];
+const mod = (a, n) => ((a % n) + n) % n;
+const ease = (x) => x * x * x * (x * (x * 6 - 15) + 10);                // smootherstep: it starts and stops gently, in both speed and acceleration
+const tw = (u, start, dur) => ease(clamp01((u - start) / dur));          // 0 before start, 1 after start + dur
+const back = (x) => { const k = clamp01(x) - 1; return 1 + 2.2 * k * k * k + 1.2 * k * k; };   // a little overshoot, for things that pop in
+const hex = (c) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16));
+const mixc = (a, b, k) => { const p = hex(a), q = hex(b); return 'rgb(' + p.map((v, i) => Math.round(lerp(v, q[i], k))).join(',') + ')'; };
+const osc = (t, f, ph) => Math.sin(2 * Math.PI * Math.max(1, Math.round(f * LOOP)) / LOOP * t + ph);   // f in Hz, made to fit the loop
+
+// ---------- the surface ----------
+let W = 1920, H = 1080, L = WIDE, SC = 1, OX = 0, OY = 0, K = 1;
+let cv = null, main = null, layer = null, layerCtx = null, ctx = null;
+const FONT = (size, weight) => (weight || 500) + ' ' + size + 'px Poppins, sans-serif';
+function attach(canvas) {
+  cv = canvas; main = cv.getContext('2d', { alpha: false });
+  layer = document.createElement('canvas'); layerCtx = layer.getContext('2d'); ctx = main;
+}
+// w, h: the size of the canvas in pixels; pad: pixels kept free at the bottom, for a link that sits over the scene
+function setSize(w, h, pad) {
+  W = w; H = h; L = H > W ? TALL : WIDE;
+  const free = Math.max(1, H - (pad || 0));
+  SC = Math.min(W / L.W, free / L.H); OX = (W - L.W * SC) / 2; OY = (free - L.H * SC) / 2;
+  K = Math.max(0.4, Math.min(2.2, Math.sqrt(W * H / (1920 * 1080))));    // the size of the things that are not part of the scene
+  cv.width = layer.width = W; cv.height = layer.height = H;
+}
+
+// ---------- drawing ----------
+function text(s, x, y, alpha, size, color, start) {
+  if (alpha <= 0) return;
+  ctx.globalAlpha = alpha; ctx.fillStyle = color || NAVY; ctx.font = FONT(size || 15);
+  ctx.textAlign = start ? 'left' : 'center'; ctx.textBaseline = 'middle';
+  ctx.fillText(s, x, y + (1 - alpha) * 4); ctx.globalAlpha = 1;      // it rises a little as it appears
+}
+function arc(x, y, r, from, to, width, color, cap) {   // angles in degrees, 0 at three o'clock, clockwise
+  if (to <= from) return;
+  ctx.beginPath(); ctx.arc(x, y, r, from * Math.PI / 180, to * Math.PI / 180);
+  ctx.lineWidth = width; ctx.strokeStyle = color; ctx.lineCap = cap || 'butt'; ctx.stroke();
+}
+function dot(x, y, r, color, scale) {
+  if (scale <= 0) return;
+  ctx.beginPath(); ctx.arc(x, y, r * scale, 0, 2 * Math.PI); ctx.fillStyle = color; ctx.fill();
+}
+function bar(x, y, w, h, color) {                      // a rounded bar, centred on x, y
+  ctx.beginPath(); ctx.roundRect(x - w / 2, y - h / 2, w, h, h / 2); ctx.fillStyle = color; ctx.fill();
+}
+function mark(x, y, scale, kOuter, kInner, alpha, innerScale) {   // the ONITO ring: green outside, blue inside
+  ctx.save(); ctx.translate(x, y); ctx.scale(scale, scale); ctx.globalAlpha = alpha == null ? 1 : alpha;
+  arc(0, 0, 40.5, -90, -90 + 360 * kOuter, 13, GREEN);
+  ctx.globalAlpha = 1;
+  const s = innerScale == null ? 1 : innerScale;
+  if (s > 0) { ctx.scale(s, s); arc(0, 0, 29.5, -90, -90 + 360 * kInner, 9, BLUE); }
+  ctx.restore();
+}
+function person(x, kHead, kBody, color) {              // a person: a head, and shoulders drawn as a half circle
+  const y = L.personY;
+  arc(x, y - 14, 11, -90, -90 + 360 * kHead, 3, color, 'butt');
+  if (kBody > 0) { ctx.beginPath(); ctx.arc(x, y + 26, 20, Math.PI, Math.PI + Math.PI * kBody); ctx.lineWidth = 3; ctx.strokeStyle = color; ctx.lineCap = 'round'; ctx.stroke(); }
+}
+function sample(x, y, colors, scales, t) {             // a tissue sample: a grey circle with cells inside, that drift a little
+  arc(x, y, 32, 0, 360, 2, GREY);
+  colors.forEach((c, i) => {
+    const dx = t == null ? 0 : 1.3 * osc(t, 0.07 + 0.011 * i, i * 1.7 + x), dy = t == null ? 0 : 1.3 * osc(t, 0.06 + 0.009 * i, i * 2.3 + y);
+    dot(x + SPOTS[i][0] + dx, y + SPOTS[i][1] + dy, 5, c, scales ? scales[i] : 1);
+  });
+}
+function badge(x, y, scale, bad, fill) {               // a tick in a green circle, or a cross in a red one
+  if (scale <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.scale(scale, scale);
+  ctx.beginPath(); ctx.arc(0, 0, 13, 0, 2 * Math.PI);
+  if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+  ctx.lineWidth = 2.5; ctx.strokeStyle = bad ? RED : GREEN; ctx.stroke();
+  ctx.beginPath(); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  if (bad) { ctx.moveTo(-5, -5); ctx.lineTo(5, 5); ctx.moveTo(5, -5); ctx.lineTo(-5, 5); ctx.strokeStyle = RED; }
+  else { ctx.moveTo(-6, 0); ctx.lineTo(-2, 4); ctx.lineTo(6, -4); ctx.strokeStyle = BLUE; }
+  ctx.stroke(); ctx.restore();
+}
+function pill(x, y, left, right, scale, alpha) {       // a two-colour capsule
+  if (alpha <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.scale(scale, scale); ctx.globalAlpha = alpha;
+  ctx.beginPath(); ctx.roundRect(-18, -8, 18, 16, [8, 0, 0, 8]); ctx.fillStyle = left; ctx.fill();
+  ctx.beginPath(); ctx.roundRect(0, -8, 18, 16, [0, 8, 8, 0]); ctx.fillStyle = right; ctx.fill();
+  ctx.restore();
+}
+function rows([rx, ry, step], alpha) {                 // gene activity: one row of bars for each cell
+  ctx.globalAlpha = alpha == null ? 1 : alpha;
+  WIDTHS.forEach((w, row) => {
+    const y = ry + row * step + 3, second = 46 - w / 3;
+    dot(rx, y, 5, COLORS[row % 6], 1);
+    bar(rx + 16 + w / 2, y, w, 6, NAVY); bar(rx + 24 + w + second / 2, y, second, 6, BLUE); bar(rx + 84 + w * 2 / 3, y, 12, 6, PALE);
+  });
+  ctx.globalAlpha = 1;
+}
+function bits([rx, ry, step]) {                        // the same rows, as separate pieces that can fly
+  return WIDTHS.flatMap((w, row) => {
+    const y = ry + row * step + 3, second = 46 - w / 3;
+    return [{ x: rx, y, w: 0, c: COLORS[row % 6] }, { x: rx + 16 + w / 2, y, w, c: NAVY }, { x: rx + 24 + w + second / 2, y, w: second, c: BLUE }, { x: rx + 84 + w * 2 / 3, y, w: 12, c: PALE }];
+  });
+}
+function signature(cx, cy, r, width, k, thick) {       // the ring signature: one arc for each cell type, with flat ends
+  const total = COUNTS.reduce((a, b) => a + b, 0);
+  let angle = -90;
+  COUNTS.forEach((count, i) => {
+    const sweep = count / total * 360, hi = i === 3 || i === 4;
+    const grow = typeof k === 'function' ? k(i) : k;
+    arc(cx, cy, r, angle, angle + (sweep - 0.6) * grow, hi && thick ? thick : width, COLORS[i]);
+    angle += sweep;
+  });
+}
+function chip(s, x, y, alpha, fill) {                  // a target: a pill-shaped outline with its name
+  if (alpha <= 0) return;
+  ctx.font = FONT(15);
+  const w = ctx.measureText(s).width + 32, h = 28;
+  ctx.globalAlpha = alpha;
+  ctx.beginPath(); ctx.roundRect(x - w / 2, y - h / 2, w, h, h / 2);
+  ctx.fillStyle = fill || BG; ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = GREEN; ctx.stroke();
+  ctx.globalAlpha = 1;
+  text(s, x, y + 1, alpha);
+}
+function bezier(p, k, color) {                         // a curve drawn up to the fraction k of the way
+  if (k <= 0) return;
+  ctx.beginPath();
+  for (let i = 0; i <= 48; i++) {
+    const u = k * i / 48, v = 1 - u;
+    const x = v * v * v * p[0][0] + 3 * v * v * u * p[1][0] + 3 * v * u * u * p[2][0] + u * u * u * p[3][0];
+    const y = v * v * v * p[0][1] + 3 * v * v * u * p[1][1] + 3 * v * u * u * p[2][1] + u * u * u * p[3][1];
+    if (i) ctx.lineTo(x, y); else ctx.moveTo(x, y);
+  }
+  ctx.lineWidth = 3; ctx.strokeStyle = color; ctx.lineCap = 'round'; ctx.stroke();
+}
+function line(a, b, k, color, width) {
+  if (k <= 0) return;
+  ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(lerp(a[0], b[0], k), lerp(a[1], b[1], k));
+  ctx.lineWidth = width || 3; ctx.strokeStyle = color; ctx.lineCap = 'round'; ctx.stroke();
+}
+
+// ---------- when each step is on the screen ----------
+// A step is on the screen from OVER seconds before its start to the start of the next step. In the last OVER seconds it
+// fades out while the next one, which has just begun, fades in: the story flows, and never goes blank.
+const WIN = STEPS.map((s, j) => [STARTS[j] - OVER, STARTS[j] + s[1]]);
+function local(j, t) {                                 // the time t, shifted by a whole loop if that puts it in the window of step j
+  const [a, b] = WIN[j];                               // (only the first step needs it: it begins just before the loop ends)
+  for (const tc of [t - LOOP, t, t + LOOP]) if (tc >= a && tc < b) return tc;
+  return t;                                            // outside the window: before it (u < 0) or after it (u > the length) in this loop
+}
+const uOf = (j, t) => local(j, t) - WIN[j][0];         // seconds into step j (it is 0 when the step starts to appear)
+function vis(j, t) {                                   // 0..1: how much of step j is there, with straight ramps
+  const tc = local(j, t), [a, b] = WIN[j];
+  if (tc < a || tc >= b) return 0;
+  return clamp01((tc - a) / OVER) * (1 - clamp01((tc - (b - OVER)) / OVER));
+}
+
+// ---------- the things that stay from one step to the next: they do not fade out and in, they carry on ----------
+const FAILED = [false, true, true];
+function drawPersons(t) {                              // steps 1-4, and 10: the three patients (their colour follows the story)
+  const a = Math.min(1, [0, 1, 2, 3, 9].reduce((s, j) => s + vis(j, t), 0));
+  if (a <= 0) return;
+  const u0 = uOf(0, t), u1 = uOf(1, t), u2 = uOf(2, t);
+  L.patients.forEach((x, i) => {
+    const red = FAILED[i] ? tw(u1, 1.7, 0.4) * (1 - tw(u2, 0.1, 0.6)) : 0;   // the drug fails: red; the next step starts again
+    ctx.globalAlpha = a;
+    person(x, tw(u0, 0.2 + i * 0.4, 0.7), tw(u0, 0.5 + i * 0.4, 0.7), mixc(NAVY, RED, red));
+    ctx.globalAlpha = 1;
+  });
+}
+function drawSamples(t) {                              // steps 3-4: a tissue sample for each patient, whose cells then go grey
+  const a = Math.min(1, vis(2, t) + vis(3, t));
+  if (a <= 0) return;
+  const u2 = uOf(2, t), u3 = uOf(3, t), grey = tw(u3, 0.6, 1.2);
+  L.patients.forEach((x, p) => {
+    ctx.globalAlpha = a;
+    sample(x, L.sampleY, MIX[p].map((c) => mixc(CELL[c], GREY, grey)), MIX[p].map((_, i) => tw(u2, 0.3 + p * 0.4 + i * 0.08, 0.4)), t);
+    ctx.globalAlpha = 1;
+  });
+}
+function drawRows(t) {                                 // steps 5-6: the gene activity flies out of the biopsy, then slides left to the model
+  const a = Math.min(1, vis(4, t) + vis(5, t));
+  if (a <= 0) return;
+  const u4 = uOf(4, t), u5 = uOf(5, t);
+  if (u5 > 0) {
+    const g = tw(u5, 0, 0.8);
+    rows([lerp(L.rows[0], L.dataRows[0], g), lerp(L.rows[1], L.dataRows[1], g), lerp(L.rows[2], L.dataRows[2], g)], a);
+    return;
+  }
+  const [bx, by] = L.biopsy;
+  bits(L.rows).forEach((b, i) => {
+    const k = tw(u4, 0.4 + i * 0.05, 0.9), al = clamp01((u4 - 0.4 - i * 0.05) / 0.3);
+    if (al <= 0) return;
+    const [x, y] = lerp2([bx, by], [b.x, b.y], k), s = lerp(0.3, 1, k);
+    ctx.globalAlpha = al * a;
+    if (b.w) bar(x, y, b.w * s, 6 * s, b.c); else dot(x, y, 5, b.c, s);
+    ctx.globalAlpha = 1;
+  });
+}
+function drawRing(t) {                                 // steps 7-8: the ring signature grows in the middle, then glides to the left
+  const a = Math.min(1, vis(6, t) + vis(7, t));
+  if (a <= 0) return;
+  const u6 = uOf(6, t), u7 = uOf(7, t), g = tw(u7, 0, 1.4);
+  const [dx, dy, dr] = L.donut, [sx, sy, sr] = L.small;
+  ctx.globalAlpha = a;
+  signature(lerp(dx, sx, g), lerp(dy, sy, g), lerp(dr, sr, g), lerp(14, 12, g), g > 0 ? 1 : (i) => tw(u6, 0.2 + i * 0.35, 0.5), lerp(lerp(14, 22, tw(u6, 2.6, 0.6)), 18, g));
+  ctx.globalAlpha = 1;
+}
+
+// ---------- the twelve steps: each draws what is its own, at u seconds into the step ----------
+const show = (u, at) => tw(u, at, 0.5);
+function drop(u, people, colors, failed) {             // pills fall to every patient at once, then the result shows
+  const y = L.personY - 50;
+  people.forEach((x, i) => {
+    const fall = tw(u, 0, 1), gone = tw(u, 1.3, 0.4);
+    pill(x, y - 40 + 40 * fall + 20 * gone, colors[i][0], colors[i][1], 1, tw(u, 0, 0.4) * (1 - gone));
+    badge(x, L.nameY, back(clamp01((u - 1.7) / 0.5)), failed[i]);
+  });
+}
+const STEP_DRAW = [
+  (u) => L.patients.forEach((x, i) => text('Patient ' + (i + 1), x, L.nameY, show(u, 0.6 + i * 0.4))),
+  (u) => drop(u, L.patients, [[BLUE, GREEN], [BLUE, GREEN], [BLUE, GREEN]], [false, true, true]),
+  (u) => L.patients.forEach((x, p) => text(L.cells[p], x, L.sampleLabelY, show(u, 1.6))),
+  () => {},
+  (u, t) => {
+    const [bx, by] = L.biopsy;
+    sample(bx, by, SPOTS.map((_, i) => COLORS[i % 6]), null, t);
+    text('Biopsy', bx, by + 58, show(u, 0.2));
+    text('Gene activity in each cell', L.geneLabel[0], L.geneLabel[1], show(u, 2));
+  },
+  (u, t) => {                                          // the ONITO ring is built from the data, then becomes the ring signature
+    const [rx, ry, step] = L.dataRows, [mx, my] = L.model;
+    WIDTHS.forEach((w, row) => [0, 1].forEach((k) => {
+      const t0 = 0.8 + (row * 2 + k) * 0.12, a = clamp01((u - t0) / 0.2) * (1 - clamp01((u - t0 - 0.8) / 0.2));
+      if (a <= 0) return;
+      const p = lerp2([rx + (k ? 16 + w : 0), ry + row * step + 3], [mx, my], tw(u, t0, 1));
+      ctx.globalAlpha = a; dot(p[0], p[1], 4, k ? BLUE : COLORS[row % 6], 1); ctx.globalAlpha = 1;
+    }));
+    const morph = tw(u, 4.3, 0.7), pulse = 1 + 0.08 * (tw(u, 3.8, 0.3) - tw(u, 4.1, 0.3)), breathe = 1 + 0.012 * osc(t, 0.25, 0);
+    mark(mx, my, pulse * breathe, tw(u, 0, 0.8), tw(u, 1.2, 2.4), 1 - morph, 1 - morph);
+    if (morph > 0) { ctx.save(); ctx.translate(mx, my); ctx.scale(lerp(1, 1.25, morph), lerp(1, 1.25, morph)); ctx.globalAlpha = morph; signature(0, 0, 40.5, 13, 1); ctx.restore(); }
+    text('AITP', mx, my + 72, show(u, 0.6) * (1 - tw(u, 4.3, 0.4)), 24, BLUE);
+    text(L.signature, mx, my + 85, show(u, 4.9));
+    const out = tw(u, 5.4, 0.8);
+    pill(lerp(mx, L.pillOut[0], out), lerp(my, L.pillOut[1], out), BLUE, GREEN, lerp(1, 2, out), clamp01((u - 5.4) / 0.3));
+    text('Recommended drug', L.pillLabel[0], L.pillLabel[1], show(u, 6.1));
+  },
+  (u) => text('CTAP: T cell + B cell', L.ctapLabel[0], L.ctapLabel[1], show(u, 3)),
+  (u) => {
+    const hit = tw(u, 3.6, 0.4);
+    bezier(L.wire, tw(u, 2.6, 1), BLUE);
+    const [from, to] = L.block;
+    L.chipYs.forEach((y, i) => {
+      line([from, y], [to, y], tw(u, 1.2 + i * 0.2, 0.5), NAVY);
+      const b = tw(u, 1.6 + i * 0.2, 0.3);
+      if (b > 0) line([to, y - 9 * b], [to, y + 9 * b], 1, NAVY);
+    });
+    ['TNF-α', 'IL-6', 'B cells'].forEach((s, i) => chip(s, L.chipX, L.chipYs[i], show(u, 0.4 + i * 0.2), i === 2 ? mixc(BG, GREEN, hit) : BG));
+    ['Adalimumab', 'Sarilumab', 'Rituximab'].forEach((s, i) => text(s, L.drugX, L.chipYs[i], show(u, 1 + i * 0.2), 15, i === 2 ? mixc(NAVY, BLUE, hit) : NAVY, true));
+  },
+  (u) => {
+    const [cx, dx, w, row1, row2] = L.caps, pick = tw(u, 2.6, 0.6), blue = tw(u, 2.2, 0.4), dim = lerp(1, 0.15, tw(u, 2.2, 0.6));
+    text('14 FDA-approved RA drugs', L.drugsLabel[0], L.drugsLabel[1], show(u, 0.3));
+    for (let i = 0; i < 14; i++) {
+      const s = tw(u, 0.4 + i * 0.05, 0.4);
+      if (s <= 0) continue;
+      const chosen = i === 3, home = [cx + (i % 7) * dx, i < 7 ? row1 : row2];
+      const [x, y] = chosen ? lerp2(home, L.pick, pick) : home, sc = s * (chosen ? lerp(1, L.pickScale, pick) : 1);
+      ctx.save(); ctx.translate(x, y); ctx.scale(sc, sc); ctx.globalAlpha = chosen ? 1 : dim;
+      ctx.beginPath(); ctx.roundRect(-w / 2, -8, w, 16, 8);
+      if (chosen && blue > 0) { ctx.fillStyle = mixc(BG, BLUE, blue); ctx.fill(); }
+      ctx.lineWidth = 2.5; ctx.strokeStyle = chosen ? mixc(GREY, BLUE, blue) : GREY; ctx.stroke();
+      ctx.restore();
+    }
+    text('Rituximab', L.drug[0], L.drug[1], show(u, 3.2), 24, BLUE);
+  },
+  (u) => {                                             // precision medicine: a different drug for each patient, all at once
+    drop(u, L.patients, [[BLUE, YELLOW], [BLUE, GREEN], [NAVY, BLUE]], [false, false, false]);
+    ['Rituximab', 'Sarilumab', 'Adalimumab'].forEach((s, i) => text(s, L.patients[i], L.drugY, show(u, 0.4)));
+  },
+  (u) => {
+    const n = L.chain;
+    line(n[0], n[3], tw(u, 0.3, 3), GREY, 3);
+    n.forEach((p, i) => {
+      badge(p[0], p[1], back(clamp01((u - 0.4 - i * 0.9) / 0.5)), false, BG);
+      text(['Cells', 'CTAP', 'B cells', 'Rituximab'][i], p[0] + L.chainLabel[0], p[1] + L.chainLabel[1], show(u, 0.5 + i * 0.9), 15, NAVY, L.tall);
+    });
+  },
+  (u, t) => {
+    mark(L.mark[0], L.mark[1], L.endScale * (1 + 0.012 * osc(t, 0.25, 0)), tw(u, 0.2, 0.9), tw(u, 0.6, 0.9));
+    text('AITP', L.mark[0], L.endLabelY, show(u, 1.4), 24, BLUE);
+  }
+];
+
+// ---------- the page around the scene: soft rings, the captions, a rail of steps, the ONITO name ----------
+function drawAmbient(t) {                              // two large rings, far behind, that drift very slowly: the ONITO ring, as a mood
+  const m = Math.min(W, H);
+  ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.lineCap = 'round';
+  [[0.0, 0.0, 0.34, PALE, 0.6, GREEN, 0.42, 1], [1.0, 1.0, 0.3, GREY, 0.3, BLUE, 0.3, -1]].forEach(([fx, fy, fr, col, ca, arcCol, aa, dir], i) => {
+    const cx = W * fx + 10 * K * osc(t, 0.05, i * 2), cy = H * fy + 8 * K * osc(t, 0.04, i * 3), r = m * fr * (1 + 0.015 * osc(t, 0.06, i));
+    ctx.beginPath(); ctx.arc(cx, cy, r, 0, 2 * Math.PI); ctx.lineWidth = 1.5 * K; ctx.globalAlpha = ca; ctx.strokeStyle = col; ctx.stroke();
+    const rot = dir * 2 * Math.PI * t / LOOP + i * 2;                  // once round in a loop, so the loop begins again without a jump
+    ctx.beginPath(); ctx.arc(cx, cy, r, rot, rot + 1.1); ctx.lineWidth = 4 * K; ctx.globalAlpha = aa; ctx.strokeStyle = arcCol; ctx.stroke();
+  });
+  ctx.restore();
+}
+function captionLines(s, width) {                      // the caption broken into lines that fit the width
+  ctx.font = FONT(15, 400);
+  const words = s.split(' '), out = [];
+  let cur = '';
+  for (const w of words) { const next = cur ? cur + ' ' + w : w; if (ctx.measureText(next).width > width && cur) { out.push(cur); cur = w; } else cur = next; }
+  if (cur) out.push(cur);
+  return out;
+}
+function drawCaption(s, alpha, dy) {
+  if (!s || alpha <= 0) return;
+  const [bottom, width] = L.caption, lines = captionLines(s, width), lh = 22;
+  const block = Math.max(...lines.map((l) => ctx.measureText(l).width));
+  ctx.globalAlpha = alpha; ctx.fillStyle = NAVY; ctx.textBaseline = 'middle';
+  ctx.textAlign = L.align === 'left' ? 'left' : 'center';
+  const x = L.align === 'left' ? L.W / 2 - block / 2 : L.W / 2;
+  lines.forEach((l, i) => ctx.fillText(l, x, bottom + dy - (lines.length - i - 0.5) * lh));
+  ctx.globalAlpha = 1;
+}
+function drawChrome(t) {                               // in screen pixels: the ONITO name at the top left, the steps as a rail at the top
+  ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0);
+  const x0 = 30 * K, y0 = 30 * K;
+  mark(x0 + 10 * K, y0, 0.25 * K, 1, 1);
+  ctx.font = FONT(17 * K); ctx.fillStyle = NAVY; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+  if ('letterSpacing' in ctx) ctx.letterSpacing = 3 * K + 'px';
+  ctx.fillText('ONITO', x0 + 29 * K, y0 + 1 * K);
+  if ('letterSpacing' in ctx) ctx.letterSpacing = '0px';
+  const n = STEPS.length, gap = 9 * K, dotW = 7 * K, wideW = 28 * K, total = (n - 1) * (dotW + gap) + wideW;
+  let x = W / 2 - total / 2;
+  for (let j = 0; j < n; j++) {
+    const v = vis(j, t), w = lerp(dotW, wideW, v), done = j < currentStep(t);
+    ctx.beginPath(); ctx.roundRect(x, y0 - dotW / 2, w, dotW, dotW / 2);
+    ctx.fillStyle = mixc(done ? PALE : GREY, GREEN, v); ctx.globalAlpha = done || v > 0 ? 1 : 0.55; ctx.fill(); ctx.globalAlpha = 1;
+    x += w + gap;
+  }
+  ctx.restore();
+}
+function currentStep(t) {                              // the step that is most on the screen
+  let best = 0, bv = -1;
+  for (let j = 0; j < STEPS.length; j++) { const v = vis(j, t) * (1 + 0.001 * j); if (v > bv) { bv = v; best = j; } }
+  return best;
+}
+function drawPlay() {                                  // a play button, when it is paused
+  ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0);
+  const x = W / 2, y = H / 2, r = 46 * K;
+  ctx.beginPath(); ctx.arc(x, y, r, 0, 2 * Math.PI); ctx.fillStyle = WHITE; ctx.globalAlpha = 0.92; ctx.fill(); ctx.globalAlpha = 1;
+  ctx.lineWidth = 3 * K; ctx.strokeStyle = GREEN; ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(x - 11 * K, y - 17 * K); ctx.lineTo(x + 19 * K, y); ctx.lineTo(x - 11 * K, y + 17 * K); ctx.closePath(); ctx.fillStyle = BLUE; ctx.fill();
+  ctx.restore();
+}
+
+// ---------- one frame ----------
+function render(time, opts) {
+  const t = mod(time, LOOP);
+  ctx = main;
+  if ('letterSpacing' in ctx) ctx.letterSpacing = '0px';
+  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.fillStyle = BG; ctx.fillRect(0, 0, W, H);
+  drawAmbient(t);
+  ctx.setTransform(SC, 0, 0, SC, OX, OY);
+  drawPersons(t); drawSamples(t); drawRows(t); drawRing(t);
+  const on = [];
+  for (let j = 0; j < STEPS.length; j++) if (vis(j, t) > 0) on.push(j);
+  for (const j of on) {
+    const tc = local(j, t), [a, b] = WIN[j], u = tc - a;
+    const alpha = ease(clamp01(u / OVER)) * (1 - ease(clamp01((tc - (b - OVER)) / OVER)));
+    if (alpha >= 0.999) { STEP_DRAW[j](u, t); continue; }
+    ctx = layerCtx;                                    // the step is drawn alone, and put on the picture as one piece
+    ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, W, H);
+    ctx.setTransform(SC, 0, 0, SC, OX, OY);
+    STEP_DRAW[j](u, t);
+    ctx = main;
+    ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = alpha; ctx.drawImage(layer, 0, 0); ctx.globalAlpha = 1;
+    ctx.setTransform(SC, 0, 0, SC, OX, OY);
+  }
+  for (const j of on) {                                // the captions take turns: the old one goes in the first half of the change, the new one comes in the second
+    const tc = local(j, t), [a, b] = WIN[j], kIn = clamp01((tc - a) / OVER), kOut = clamp01((tc - (b - OVER)) / OVER);
+    const into = ease(clamp01((kIn - 0.45) / 0.55)), out = ease(clamp01(kOut / 0.55));
+    drawCaption(STEPS[j][0], into * (1 - out), (1 - into) * 8 - out * 6);          // it rises in, and rises out
+  }
+  drawChrome(t);
+  if (opts && opts.paused) drawPlay();
+  return currentStep(t);
+}
+
+return { LOOP, STEPS, STARTS, FONT, attach, setSize, render, currentStep };
+})();
+
+// ---------- settings ----------
+const Q = new URLSearchParams(location.search);
+const parseTime = (v) => { if (v == null) return NaN; const p = String(v).trim().split(':').map(Number); return p.length === 2 ? p[0] * 60 + p[1] : p[0]; };
+const num = (k, d) => { const v = parseTime(Q.get(k)); return Number.isFinite(v) && v >= 0 ? v : d; };
+const W = Math.round(num('w', 1920)), H = Math.round(num('h', 1080));
+const FPS = Math.round(num('fps', 30)), MBPS = num('mbps', 8);
+const LOOP = AITP.LOOP, STARTS = AITP.STARTS, STEPS = AITP.STEPS, FONT = AITP.FONT;
+const stage = document.getElementById('stage'), cv = document.getElementById('c');
+AITP.attach(cv); AITP.setSize(W, H, 0);
+const render = (t) => AITP.render(t);
+
+// ---------- playing: it loops until you stop it ----------
+const hud = document.getElementById('hud'), timeEl = document.getElementById('time'), msgEl = document.getElementById('msg');
+const seek = document.getElementById('seek');
+seek.max = LOOP;
+let playing = false, tNow = num('t', 0), wall0 = 0, t0 = 0, exporting = null;
+const fmt = (s) => Math.floor(s / 60) + ':' + (s % 60).toFixed(1).padStart(4, '0');
+function showTime() { const t = ((tNow % LOOP) + LOOP) % LOOP; timeEl.textContent = fmt(t); seek.value = t; }
+function say(text) { msgEl.textContent = text; }
+function frame(now) {
+  if (!playing) return;
+  tNow = t0 + (now - wall0) / 1000;
+  render(tNow); showTime();
+  requestAnimationFrame(frame);
+}
+function setPlaying(on) {
+  if (exporting) return;
+  playing = on;
+  document.body.classList.toggle('playing', on);
+  if (on) { wall0 = performance.now(); t0 = tNow; requestAnimationFrame(frame); }
+  else { render(tNow); showTime(); }
+}
+function goTo(t) { tNow = ((t % LOOP) + LOOP) % LOOP; if (playing) { wall0 = performance.now(); t0 = tNow; } else { render(tNow); showTime(); } }
+function stepOf(t) { let i = STARTS.length - 1; while (STARTS[i] > t) i--; return i; }
+function fit() {
+  const s = Math.min(innerWidth / W, innerHeight / H);
+  stage.style.width = W * s + 'px'; stage.style.height = H * s + 'px';
+}
+addEventListener('resize', fit);
+addEventListener('keydown', (e) => {
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  const k = e.key.toLowerCase();
+  if (k === 'escape' && exporting) { exporting.cancel = true; return; }
+  if (exporting) return;
+  const t = ((tNow % LOOP) + LOOP) % LOOP;
+  if (k === ' ' || k === 'k') setPlaying(!playing);
+  else if (k === 'arrowright') goTo(STARTS[(stepOf(t) + 1) % STARTS.length]);
+  else if (k === 'arrowleft') goTo(STARTS[Math.max(0, stepOf(t) - (t - STARTS[stepOf(t)] < 1 ? 1 : 0))]);
+  else if (k === 'home') goTo(0);
+  else if (k === 'f') { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen().catch(() => {}); }
+  else if (k === 'h') hud.classList.toggle('off');
+  else if (k === 'e') exportVideo();
+  else return;
+  e.preventDefault();
+  if (document.activeElement === seek) seek.blur();
+});
+cv.addEventListener('click', () => { if (!exporting) setPlaying(!playing); });
+seek.addEventListener('input', () => goTo(parseFloat(seek.value)));
+
+// ---------- exporting an MP4, frame by frame, with the captions drawn in ----------
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+async function pickCodec(w, h, fps, bitrate) {
+  const mbs = Math.ceil(w / 16) * Math.ceil(h / 16), rate = mbs * fps;
+  const LV = [[0x28, 8192, 245760], [0x2a, 8704, 522240], [0x32, 22080, 589824], [0x33, 36864, 983040], [0x34, 36864, 2073600], [0x3c, 139264, 4177920]];
+  const lv = (LV.find(([, fs, mr]) => mbs <= fs && rate <= mr) || LV[LV.length - 1])[0].toString(16).padStart(2, '0');
+  const px = w * h, vlv = px <= 2228224 ? (fps <= 30 ? 40 : 41) : px <= 8912896 ? (fps <= 30 ? 50 : 51) : 60;
+  const tries = ['avc1.6400' + lv, 'avc1.4d00' + lv, 'avc1.4200' + lv].map((codec) => ({ kind: 'avc1', codec, extra: { avc: { format: 'avc' } } }));
+  tries.push({ kind: 'vp09', codec: 'vp09.00.' + vlv + '.08', level: vlv, extra: {} });
+  for (const tr of tries) {
+    const config = { codec: tr.codec, width: w, height: h, bitrate, framerate: fps, bitrateMode: 'variable', latencyMode: 'quality', ...tr.extra };
+    try { if ((await VideoEncoder.isConfigSupported(config)).supported) return { kind: tr.kind, level: tr.level, config }; } catch (e) { /* try the next one */ }
+  }
+  return null;
+}
+
+async function exportVideo() {
+  if (exporting) return;
+  if (typeof VideoEncoder === 'undefined') { say('This browser cannot export video. Use Chrome, Edge or Safari, or record the screen.'); hud.classList.remove('off'); return; }
+  setPlaying(false);
+  hud.classList.remove('off');
+  const from = num('from', 0), to = num('to', from + LOOP);
+  if (!(to > from)) { say('The export range is empty: to must be after from.'); return; }
+  const choice = await pickCodec(W, H, FPS, MBPS * 1e6);
+  if (!choice) { say('This browser has no H.264 or VP9 encoder. Record the screen instead.'); return; }
+  const job = (exporting = { cancel: false });
+  const timescale = FPS * 1000, frameTicks = 1000, samples = [];
+  let description = null, failed = null;
+  const enc = new VideoEncoder({
+    output(chunk, meta) {
+      const d = meta && meta.decoderConfig && meta.decoderConfig.description;
+      if (d && !description) description = new Uint8Array(ArrayBuffer.isView(d) ? d.buffer.slice(d.byteOffset, d.byteOffset + d.byteLength) : d.slice(0));
+      const data = new Uint8Array(chunk.byteLength);
+      chunk.copyTo(data);
+      samples.push({ data, pts: Math.round(chunk.timestamp * timescale / 1e6), key: chunk.type === 'key' });
+    },
+    error(e) { failed = e; },
+  });
+  enc.configure(choice.config);
+  const first = Math.round(from * FPS), n = Math.max(1, Math.round(to * FPS) - first);
+  const label = choice.kind === 'avc1' ? 'H.264' : 'VP9 (this browser has no H.264 encoder)';
+  for (let i = 0; i < n && !job.cancel && !failed; i++) {
+    render((first + i) / FPS);
+    const vf = new VideoFrame(cv, { timestamp: Math.round(i * 1e6 / FPS), duration: Math.round(1e6 / FPS) });
+    enc.encode(vf, { keyFrame: i % (FPS * 2) === 0 });
+    vf.close();
+    while (enc.encodeQueueSize > 4 && !failed) await sleep(1);
+    if (i % 10 === 0) {
+      tNow = (first + i) / FPS; showTime();
+      say('Exporting ' + W + 'x' + H + ' ' + FPS + ' fps ' + label + ': ' + Math.floor(100 * i / n) + '%. Keep this tab in front. Esc cancels.');
+      await sleep(0);
+    }
+  }
+  try { if (!job.cancel && !failed) await enc.flush(); } catch (e) { failed = failed || e; }
+  try { enc.close(); } catch (e) { /* already closed */ }
+  exporting = null;
+  if (failed) say('Export failed: ' + failed.message);
+  else if (job.cancel) say('Export cancelled.');
+  else {
+    const blob = muxMP4({ kind: choice.kind, level: choice.level, width: W, height: H, timescale, frameTicks, description, samples });
+    const name = 'how-aitp-works-' + W + 'x' + H + '-' + FPS + 'fps.mp4';
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = name;
+    document.body.append(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 120000);
+    say('Saved ' + name + ' (' + (blob.size / 1e6).toFixed(1) + ' MB, ' + label + ').');
+    window.lastExport = blob;
+  }
+  render(tNow); showTime();
+}
+</script>
+
+<script id="mp4">
+// A small MP4 (ISO BMFF) writer for one video track. samples: encoded frames in decode order, each
+// { data: Uint8Array, pts: presentation time in timescale units, key: boolean }. kind: 'avc1' (description is the
+// AVCDecoderConfigurationRecord) or 'vp09' (level is the VP9 level). Frames reordered by the encoder get a ctts
+// box and an edit list. The moov box comes first, so the file plays while it downloads.
+function muxMP4({ kind, level, width, height, timescale, frameTicks, description, samples }) {
+  const u16 = (v) => [(v >>> 8) & 255, v & 255];
+  const u32 = (v) => [(v >>> 24) & 255, (v >>> 16) & 255, (v >>> 8) & 255, v & 255];
+  const u64 = (v) => { const hi = Math.floor(v / 4294967296); return [...u32(hi), ...u32(v - hi * 4294967296)]; };
+  const str = (s) => Array.from(s, (c) => c.charCodeAt(0));
+  const box = (type, ...parts) => {
+    let len = 8;
+    for (const p of parts) len += p.length;
+    const out = new Uint8Array(len);
+    out.set(u32(len), 0); out.set(str(type), 4);
+    let o = 8;
+    for (const p of parts) { out.set(p, o); o += p.length; }
+    return out;
+  };
+  const fbox = (type, version, flags, ...parts) => box(type, [version, (flags >>> 16) & 255, (flags >>> 8) & 255, flags & 255], ...parts);
+  const zeros = (n) => new Uint8Array(n);
+
+  const n = samples.length;
+  const sorted = samples.map((s) => s.pts).sort((a, b) => a - b);
+  let delay = 0;
+  for (let k = 0; k < n; k++) delay = Math.max(delay, sorted[k] - samples[k].pts);
+  const dts = sorted.map((p) => p - delay);
+  const offsets = samples.map((s, k) => s.pts - dts[k]);
+  const duration = sorted[n - 1] - sorted[0] + frameTicks;
+  const runs = (values) => { const r = []; for (const v of values) { const last = r[r.length - 1]; if (last && last[1] === v) last[0]++; else r.push([1, v]); } return r; };
+  const stts = runs(dts.map((d, k) => (k + 1 < n ? dts[k + 1] - d : frameTicks)));
+  const ctts = offsets.some((o) => o !== 0) ? runs(offsets) : null;
+  const keys = [];
+  samples.forEach((s, k) => { if (s.key) keys.push(k + 1); });
+  const dataLen = samples.reduce((a, s) => a + s.data.length, 0);
+  const mdatHead = dataLen + 8 > 0xffffffff ? [...u32(1), ...str('mdat'), ...u64(dataLen + 16)] : [...u32(dataLen + 8), ...str('mdat')];
+  const matrix = [0x10000, 0, 0, 0, 0x10000, 0, 0, 0, 0x40000000].flatMap(u32);
+
+  let config;
+  if (kind === 'avc1') config = box('avcC', description);
+  else config = fbox('vpcC', 1, 0, [0, level, (8 << 4) | (1 << 1) | 0, 2, 2, 2], u16(0));   // colours: as the stream says
+  const entry = box(kind, zeros(6), u16(1), u16(0), u16(0), zeros(12), u16(width), u16(height), u32(0x480000), u32(0x480000),
+    u32(0), u16(1), zeros(32), u16(0x18), u16(0xffff), config, box('pasp', u32(1), u32(1)));
+  const stbl = (offset) => box('stbl',
+    fbox('stsd', 0, 0, u32(1), entry),
+    fbox('stts', 0, 0, u32(stts.length), stts.flatMap(([c, d]) => [...u32(c), ...u32(d)])),
+    ...(ctts ? [fbox('ctts', 0, 0, u32(ctts.length), ctts.flatMap(([c, o]) => [...u32(c), ...u32(o)]))] : []),
+    fbox('stss', 0, 0, u32(keys.length), keys.flatMap(u32)),
+    fbox('stsc', 0, 0, u32(1), u32(1), u32(n), u32(1)),
+    fbox('stsz', 0, 0, u32(0), u32(n), samples.flatMap((s) => u32(s.data.length))),
+    fbox('stco', 0, 0, u32(1), u32(offset)));
+  const moov = (offset) => box('moov',
+    fbox('mvhd', 0, 0, u32(0), u32(0), u32(timescale), u32(duration), u32(0x10000), u16(0x100), u16(0), zeros(8), matrix, zeros(24), u32(2)),
+    box('trak',
+      fbox('tkhd', 0, 3, u32(0), u32(0), u32(1), u32(0), u32(duration), zeros(8), u16(0), u16(0), u16(0), u16(0), matrix, u32(width * 65536), u32(height * 65536)),
+      ...(ctts ? [box('edts', fbox('elst', 0, 0, u32(1), u32(duration), u32(delay), u16(1), u16(0)))] : []),
+      box('mdia',
+        fbox('mdhd', 0, 0, u32(0), u32(0), u32(timescale), u32(duration), u16(0x55c4), u16(0)),
+        fbox('hdlr', 0, 0, u32(0), str('vide'), zeros(12), str('VideoHandler'), [0]),
+        box('minf',
+          fbox('vmhd', 0, 1, u16(0), u16(0), u16(0), u16(0)),
+          box('dinf', fbox('dref', 0, 0, u32(1), fbox('url ', 0, 1))),
+          stbl(offset)))));
+  const ftyp = box('ftyp', str('isom'), u32(512), str('isom'), str('iso2'), str(kind === 'avc1' ? 'avc1' : 'vp09'), str('mp41'));
+  const head = ftyp.length + moov(0).length + mdatHead.length;
+  return new Blob([ftyp, moov(head), new Uint8Array(mdatHead), ...samples.map((s) => s.data)], { type: 'video/mp4' });
+}
+</script>
+
+<script>
+// start: wait for Poppins, draw the first frame, fit the stage to the window, and play at once with ?autoplay=1
+document.fonts.load(FONT(15)).then(() => document.fonts.load(FONT(15, 400))).finally(() => {
+  fit(); render(tNow); showTime();
+  if (Q.get('hud') === '0') hud.classList.add('off');
+  if (Q.get('autoplay') === '1') setPlaying(true);
+});
+window.renderAt = render;                              // for frame-by-frame capture by other tools
+window.ANIM = { loop: LOOP, width: W, height: H, fps: FPS, steps: STEPS.map(([text, seconds], i) => ({ text, seconds, start: STARTS[i] })) };
+</script>
+</body>
+</html>
