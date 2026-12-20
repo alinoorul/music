@@ -70,17 +70,17 @@ const COUNTS = [100, 36, 340, 780, 796, 58];           // cells of each type in 
 const WIDTHS = [60, 44, 72, 52, 66, 40, 58];           // gene activity bars, one row per cell
 const STEPS = [                                        // the captions, and how long each step lasts
   ['Rheumatoid arthritis (RA) is a heterogeneous autoimmune disease', 5],
-  ['The same drug works for some patients and fails for others.', 6],
-  ['Each patient has different dysregulated immune cells, known as disease heterogeneity.', 6.5],
+  ['The same medicine works for some patients and fails for others.', 6],
+  ['Each patient has different dysregulated immune cells known as disease heterogeneity.', 6.5],
   ['Traditional diagnosis cannot easily tell which immune cells are dysregulated.', 5.5],
   ['A synovium biopsy is sequenced cell by cell with single-cell RNA sequencing (scRNA-seq).', 7],
-  ['AITP, a healthtech AI model by ONITO, counts cell types, calculates relative abundance of immune cells, and recommends target disease-modifying antirheumatic drugs (DMARDs) of every cell.', 9],
+  ['AITP is a healthtech AI model by ONITO that counts cell types, calculates relative abundance of immune cells and recommends target disease-modifying antirheumatic drugs (DMARDs) of every cell.', 9],
   ['Counting each cell type reveals the cell-type abundance phenotype (CTAP).', 7],
-  ['RA drugs target specific causes of inflammation: TNF-α, IL-6 or B cells.', 7],
-  ['AITP matches the CTAP to one of 14 US FDA-approved RA drugs.', 7],
-  ['Precision medicine: each patient gets a drug matched to their own immune cells, likely to work the first time.', 6.5],
-  ['Every step follows transparent, explainable rules', 5.5],
-  ['Based on research by Soumya Raychaudhuri at Broad Institute of MIT and Harvard, Boston.', 6]
+  ['RA medicines target specific causes of inflammation: TNF-α, IL-6 or B cells.', 7],
+  ['AITP matches the CTAP to one of 14 US FDA-approved RA medicines.', 7],
+  ['Precision medicine: each patient gets a medicine matched to their own immune cells and likely to work the first time.', 6.5],
+  ['Every step follows transparent and explainable rules', 5.5],
+  ['Based on research by Soumya Raychaudhuri at Boston\'s Broad Institute', 6]
 ];
 const STARTS = STEPS.map((_, i) => STEPS.slice(0, i).reduce((a, s) => a + s[1], 0));
 const LOOP = STARTS[STEPS.length - 1] + STEPS[STEPS.length - 1][1];
