@@ -365,18 +365,7 @@ const STEP_DRAW = [
   }
 ];
 
-// ---------- the page around the scene: soft rings, the captions, a rail of steps, the ONITO name ----------
-function drawAmbient(t) {                              // two large rings, far behind, that drift very slowly: the ONITO ring, as a mood
-  const m = Math.min(W, H);
-  ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.lineCap = 'round';
-  [[0.0, 0.0, 0.34, PALE, 0.6, GREEN, 0.42, 1], [1.0, 1.0, 0.3, GREY, 0.3, BLUE, 0.3, -1]].forEach(([fx, fy, fr, col, ca, arcCol, aa, dir], i) => {
-    const cx = W * fx + 10 * K * osc(t, 0.05, i * 2), cy = H * fy + 8 * K * osc(t, 0.04, i * 3), r = m * fr * (1 + 0.015 * osc(t, 0.06, i));
-    ctx.beginPath(); ctx.arc(cx, cy, r, 0, 2 * Math.PI); ctx.lineWidth = 1.5 * K; ctx.globalAlpha = ca; ctx.strokeStyle = col; ctx.stroke();
-    const rot = dir * 2 * Math.PI * t / LOOP + i * 2;                  // once round in a loop, so the loop begins again without a jump
-    ctx.beginPath(); ctx.arc(cx, cy, r, rot, rot + 1.1); ctx.lineWidth = 4 * K; ctx.globalAlpha = aa; ctx.strokeStyle = arcCol; ctx.stroke();
-  });
-  ctx.restore();
-}
+// ---------- the page around the scene: the captions, and the play button ----------
 function captionLines(s, width) {                      // the caption broken into lines that fit the width
   ctx.font = FONT(15, 400);
   const words = s.split(' '), out = [];
@@ -394,24 +383,6 @@ function drawCaption(s, alpha, dy) {
   const x = L.align === 'left' ? L.W / 2 - block / 2 : L.W / 2;
   lines.forEach((l, i) => ctx.fillText(l, x, bottom + dy - (lines.length - i - 0.5) * lh));
   ctx.globalAlpha = 1;
-}
-function drawChrome(t) {                               // in screen pixels: the ONITO name at the top left, the steps as a rail at the top
-  ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0);
-  const x0 = 30 * K, y0 = 30 * K;
-  mark(x0 + 10 * K, y0, 0.25 * K, 1, 1);
-  ctx.font = FONT(17 * K); ctx.fillStyle = NAVY; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
-  if ('letterSpacing' in ctx) ctx.letterSpacing = 3 * K + 'px';
-  ctx.fillText('ONITO', x0 + 29 * K, y0 + 1 * K);
-  if ('letterSpacing' in ctx) ctx.letterSpacing = '0px';
-  const n = STEPS.length, gap = 9 * K, dotW = 7 * K, wideW = 28 * K, total = (n - 1) * (dotW + gap) + wideW;
-  let x = W / 2 - total / 2;
-  for (let j = 0; j < n; j++) {
-    const v = vis(j, t), w = lerp(dotW, wideW, v), done = j < currentStep(t);
-    ctx.beginPath(); ctx.roundRect(x, y0 - dotW / 2, w, dotW, dotW / 2);
-    ctx.fillStyle = mixc(done ? PALE : GREY, GREEN, v); ctx.globalAlpha = done || v > 0 ? 1 : 0.55; ctx.fill(); ctx.globalAlpha = 1;
-    x += w + gap;
-  }
-  ctx.restore();
 }
 function currentStep(t) {                              // the step that is most on the screen
   let best = 0, bv = -1;
@@ -433,7 +404,6 @@ function render(time, opts) {
   ctx = main;
   if ('letterSpacing' in ctx) ctx.letterSpacing = '0px';
   ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.fillStyle = BG; ctx.fillRect(0, 0, W, H);
-  drawAmbient(t);
   ctx.setTransform(SC, 0, 0, SC, OX, OY);
   drawPersons(t); drawSamples(t); drawRows(t); drawRing(t);
   const on = [];
@@ -455,7 +425,6 @@ function render(time, opts) {
     const into = ease(clamp01((kIn - 0.45) / 0.55)), out = ease(clamp01(kOut / 0.55));
     drawCaption(STEPS[j][0], into * (1 - out), (1 - into) * 8 - out * 6);          // it rises in, and rises out
   }
-  drawChrome(t);
   if (opts && opts.paused) drawPlay();
   return currentStep(t);
 }
