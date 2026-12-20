@@ -50,10 +50,10 @@ const LOOP = STARTS[STEPS.length - 1] + STEPS[STEPS.length - 1][1];
 const OVER = 0.6;                                      // seconds that a step melts into the next: it starts this early, while the last one fades
 
 const WIDE = {                                         // the wide scene, in a 640x360 space
-  W: 640, H: 360, tall: false, zp: 1, zs: 1, pillUp: 50,
+  W: 640, H: 360, tall: false, zp: 1, zs: 1, zb: 1, pillUp: 50,
   patients: [170, 320, 470], personY: 115, nameY: 180, drugY: 215, sampleY: 222, sampleLabelY: 278, cells: ['T and B cells', 'Fibroblasts', 'Myeloid cells'],
   mark: [320, 160], endScale: 1.3, endLabelY: 270,
-  biopsy: [120, 175], rows: [260, 75, 28], geneLabel: [400, 278],
+  biopsy: [120, 220], rows: [260, 75, 28], geneLabel: [400, 278],
   dataRows: [40, 70, 28], model: [370, 150], pillOut: [535, 191], pillLabel: [535, 235], signature: 'Cell type abundance',
   donut: [320, 165, 80], ctapLabel: [320, 278],
   small: [130, 180, 55], chipX: 360, chipYs: [110, 180, 250], drugX: 507, block: [495, 404],
@@ -67,14 +67,15 @@ const WIDE = {                                         // the wide scene, in a 6
 // shows, so that it can be put in the middle of the room above its caption.
 function makeTall(h) {
   const f = h / 540, Y = (y) => y * f, t = clamp01((f - 1) / 0.35);
-  const zp = 1.5 + 0.45 * t, zs = 1.2 + 0.2 * t, endScale = 1.6 + 0.5 * t, dr = 100 + 18 * t;
+  const zp = 1.5 + 0.45 * t, zs = 1.2 + 0.2 * t, zb = 1.3 + 0.3 * t, endScale = 1.6 + 0.5 * t, dr = 100 + 18 * t;
   const p = Y(140), nameY = p + 26 * zp + 26, sampleY = nameY + 40 + 60 * (f - 1) + 32 * zs, sampleLabelY = sampleY + 32 * zs + 22;
-  const model = Y(275), donutY = Y(190), markY = Y(190), biopsyY = Y(90);
+  const model = Y(275), donutY = Y(190), markY = Y(190);
+  const rowsTop = Y(170), geneY = rowsTop + 6 * 30 * f + 8 + 38, biopsyY = geneY - 32 * zb - 26;   // the label of the biopsy is on the line of the label of the gene rows
   const L = {
-    W: 360, H: h, tall: true, zp, zs, pillUp: 28 * zp + 22,
+    W: 360, H: h, tall: true, zp, zs, zb, pillUp: 28 * zp + 22,
     patients: [70, 180, 290], personY: p, nameY, drugY: nameY + 35, sampleY, sampleLabelY, cells: ['T + B', 'Fibroblast', 'Myeloid'],
     mark: [180, markY], endScale, endLabelY: markY + 47 * endScale + 40,
-    biopsy: [180, biopsyY], rows: [110, Y(190), 24 * f], geneLabel: [180, Y(385)],
+    biopsy: [70, biopsyY], rows: [150, rowsTop, 30 * f], geneLabel: [220, geneY],
     dataRows: [110, Y(28), 20 * f], model: [100, model], pillOut: [280, model + 41], pillLabel: [280, model + 85], signature: 'Cell type abundance',
     donut: [180, donutY, dr], ctapLabel: [180, donutY + dr + 55],
     small: [180, Y(100), 55], stack: { x: 130, chips: [200, 238, 276].map(Y), names: [336, 374, 412].map(Y) },
@@ -85,7 +86,7 @@ function makeTall(h) {
   const head = p - 25 * zp;
   L.extent = [
     [head, nameY + 10], [head, nameY + 16], [head, sampleLabelY + 10], [head, sampleLabelY + 10],
-    [biopsyY - 32 * zs - 3, L.geneLabel[1] + 10], [L.dataRows[1] - 8, model + 93], [donutY - dr - 13, L.ctapLabel[1] + 10],
+    [Math.min(rowsTop - 8, biopsyY - 32 * zb - 3), geneY + 10], [L.dataRows[1] - 8, model + 93], [donutY - dr - 13, L.ctapLabel[1] + 10],
     [L.small[1] - 68, L.stack.names[2] + 10], [L.drugsLabel[1] - 10, L.drug[1] + 16], [head, L.drugY + 10],
     [L.chain[0][1] - 14, L.chain[3][1] + 14], [markY - 47 * endScale, L.endLabelY + 14]
   ];
@@ -155,8 +156,9 @@ function person(x, kHead, kBody, color) {              // a person: a head, and 
   if (kBody > 0) { ctx.beginPath(); ctx.arc(0, 26, 20, Math.PI, Math.PI + Math.PI * kBody); ctx.lineWidth = 3; ctx.strokeStyle = color; ctx.lineCap = 'round'; ctx.stroke(); }
   ctx.restore();
 }
-function sample(x, y, colors, scales, t) {             // a tissue sample: a grey circle with cells inside, that drift a little
-  ctx.save(); ctx.translate(x, y); ctx.scale(L.zs, L.zs);
+function sample(x, y, colors, scales, t, zoom) {             // a tissue sample: a grey circle with cells inside, that drift a little
+  const z = zoom || L.zs;
+  ctx.save(); ctx.translate(x, y); ctx.scale(z, z);
   arc(0, 0, 32, 0, 360, 2, GREY);
   colors.forEach((c, i) => {
     const dx = t == null ? 0 : 1.3 * osc(t, 0.07 + 0.011 * i, i * 1.7 + x), dy = t == null ? 0 : 1.3 * osc(t, 0.06 + 0.009 * i, i * 2.3 + y);
@@ -344,8 +346,8 @@ const STEP_DRAW = [
   () => {},
   (u, t) => {
     const [bx, by] = L.biopsy;
-    sample(bx, by, SPOTS.map((_, i) => COLORS[i % 6]), null, t);
-    text('Biopsy', bx, by + 32 * L.zs + 26, show(u, 0.2));
+    sample(bx, by, SPOTS.map((_, i) => COLORS[i % 6]), null, t, L.zb);
+    text('Biopsy', bx, by + 32 * L.zb + 26, show(u, 0.2));
     text('Gene activity in each cell', L.geneLabel[0], L.geneLabel[1], show(u, 2));
   },
   (u, t) => {                                          // the ONITO ring is built from the data, then becomes the ring signature
