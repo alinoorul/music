@@ -1,9 +1,9 @@
 /*
   How AITP Works: the explainer of ONITO's Autoimmune Treatment Planner (AITP), in twelve steps. Patients with rheumatoid
-  arthritis get the same first drug, and it fails for most. Their joints hold different dysregulated immune cells. A
+  arthritis get the same first medicine, and it fails for most. Their joints hold different dysregulated immune cells. A
   synovium biopsy is sequenced cell by cell, and the AITP model (the ONITO ring) turns that gene activity into a ring
   signature of the patient: the abundance of each immune cell type. The ring signature points to the cause of
-  inflammation and to the drug that blocks it, so each patient gets a drug likely to work the first time.
+  inflammation and to the medicine that blocks it, so each patient gets a medicine likely to work the first time.
 
   On a dex page: a <canvas class="loop-anim onito">, and this script. There is no music. The story is 78 seconds long,
   and then it begins again; a click on the animation pauses it and plays it again.
@@ -316,7 +316,7 @@ const STEP_DRAW = [
     text(L.signature, mx, my + 85, show(u, 4.9));
     const out = tw(u, 5.4, 0.8);
     pill(lerp(mx, L.pillOut[0], out), lerp(my, L.pillOut[1], out), BLUE, GREEN, lerp(1, 2, out), clamp01((u - 5.4) / 0.3));
-    text('Recommended drug', L.pillLabel[0], L.pillLabel[1], show(u, 6.1));
+    text('Medicine', L.pillLabel[0], L.pillLabel[1], show(u, 6.1));
   },
   (u) => text('CTAP: T cell + B cell', L.ctapLabel[0], L.ctapLabel[1], show(u, 3)),
   (u) => {
@@ -333,7 +333,7 @@ const STEP_DRAW = [
   },
   (u) => {
     const [cx, dx, w, row1, row2] = L.caps, pick = tw(u, 2.6, 0.6), blue = tw(u, 2.2, 0.4), dim = lerp(1, 0.15, tw(u, 2.2, 0.6));
-    text('14 FDA-approved RA drugs', L.drugsLabel[0], L.drugsLabel[1], show(u, 0.3));
+    text('14 FDA-approved RA medicines', L.drugsLabel[0], L.drugsLabel[1], show(u, 0.3));
     for (let i = 0; i < 14; i++) {
       const s = tw(u, 0.4 + i * 0.05, 0.4);
       if (s <= 0) continue;
